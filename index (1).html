@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historias que hablan</title>
+<meta name="claude:search" content="Portafolio de testimonios de una psicóloga especializada en acompañamiento psicosocial, orientación sociolaboral y mediación intercultural. Se recorren historias reales de personas acompañadas, filtrándolas por tema o por ciudad en un mapa esquemático, y se abre cada una para leerla entera. Diseño editorial cálido en azul marino, crema y terracota, con fotografías a sangre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3eee7,#121c26);--paper:light-dark(#fbf8f3,#18242f);--ink:light-dark(#1d2a35,#ece6dc);--soft:light-dark(#5a6670,#a9b2b8);--navy:light-dark(#14314c,#0c1a28);--rust:light-dark(#b0502c,#e08a62);--sage:light-dark(#7f9488,#9fb3a7);--line:light-dark(#ddd3c6,#2a3946)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#f3eee7;padding:12px max(5vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;margin-right:auto}
+nav a{color:#f3eee7;text-decoration:none;font-size:15px;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline}
+@media(max-width:560px){nav a{font-size:14px}nav b{width:100%}}
+</style>
+<nav aria-label="Secciones">
+  <b>Soraya Mohamedi Mohamed</b>
+  <a href="#acompanar">Mi manera de acompañar</a>
+  <a href="#historias">Historias</a>
+  <a href="#gracias">Gracias</a>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--paper);min-height:min(82vh,760px)}
+.hero figure{margin:0;position:relative;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero .txt{padding:clamp(28px,6vw,80px) max(5vw,20px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(38px,5.2vw,64px);color:var(--navy)}
+:root[data-theme=dark] .hero h1{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:var(--ink)}}
+.hero p{margin:0;max-width:46ch;color:var(--soft);font-size:17px}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.facts{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin-top:6px}
+.facts div{font-size:14px;color:var(--soft)}
+.facts strong{display:block;font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;color:var(--rust);font-weight:600}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero figure{height:62vw;max-height:460px}}
+</style>
+<header class="hero">
+  <figure><img src="p01.jpg" alt="Retrato de Soraya Mohamedi sonriendo en su despacho"></figure>
+  <div class="txt">
+    <h1>Las historias hablan mejor de mi trabajo que cualquier currículum.</h1>
+    <p>Acompaño procesos de cambio, bienestar e inclusión social. Aquí están, con sus propias palabras, algunas de las personas que han hecho ese camino conmigo.</p>
+    <div class="roles"><span>Psicóloga</span><span>Intervención psicosocial</span><span>Orientación e inserción sociolaboral</span><span>Mediación intercultural</span><span>Formación</span></div>
+    <div class="facts">
+      <div><strong id="nHist"></strong>historias</div>
+      <div><strong>5</strong>ciudades</div>
+      <div><strong>2</strong>idiomas</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.acomp{background:var(--navy);color:#f3eee7}
+.acomp .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px);align-items:center}
+.acomp img{border-radius:6px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.acomp h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:22px}
+.acomp ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.acomp li{padding:14px 0;border-top:1px solid rgba(243,238,231,.18);font-size:17px}
+.acomp li b{color:#f0a37e;font-weight:700}
+.acomp blockquote{margin:26px 0 0;font:italic 500 clamp(22px,2.6vw,30px)/1.25 "Cormorant Garamond",serif;color:#f0a37e}
+@media(max-width:760px){.acomp .wrap{grid-template-columns:1fr}.acomp img{aspect-ratio:4/3;max-height:340px}}
+</style>
+<section class="band acomp" id="acompanar">
+  <div class="wrap">
+    <img src="p02.jpg" alt="Mujer escribiendo en un cuaderno junto a una ventana">
+    <div>
+      <h2>Mi manera de acompañar</h2>
+      <ol>
+        <li>Creo en el poder de las <b>preguntas que abren</b>, no de las respuestas que cierran.</li>
+        <li>Escucho con presencia, sin juicio, para que puedas <b>escucharte tú</b>.</li>
+        <li><b>Reflejo</b> lo que veo en ti, para que lo reconozcas con más claridad.</li>
+        <li><b>Te sostengo</b> en el proceso, incluso cuando no es cómodo.</li>
+        <li><b>Celebro tus avances</b>, por pequeños que sean, porque cada paso cuenta.</li>
+      </ol>
+      <blockquote>«No se trata de tener todas las respuestas, sino de ayudarte a conectar con las tuyas.»</blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+.hist{background:var(--bg)}
+.hist .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:34px}
+.hist h2{font-size:clamp(34px,4.4vw,52px);color:var(--navy);margin-bottom:12px}
+:root[data-theme=dark] .hist h2{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hist h2{color:var(--ink)}}
+.hist .top p{margin:0 0 18px;color:var(--soft);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+#map{width:100%;height:auto;background:var(--paper);border-radius:8px;border:1px solid var(--line)}
+#map .route{fill:none;stroke:var(--sage);stroke-width:1.4;stroke-dasharray:3 5}
+#map .dot{fill:var(--rust);cursor:pointer;transition:r .2s}
+#map .dot.off{fill:var(--sage);opacity:.55}
+#map text{font:600 13px "DM Sans",sans-serif;fill:var(--ink);pointer-events:none}
+#map .n{font-size:11px;fill:#fff;font-weight:700}
+.status{font-size:14px;color:var(--soft);margin:16px 0 0}
+@media(max-width:760px){.hist .top{grid-template-columns:1fr}}
+</style>
+<section class="band hist" id="historias">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Historias</h2>
+        <p>Duelo, enfermedad, migración, nuevos comienzos, autoestima. Elige un tema o una ciudad del mapa, y abre cualquier historia para leerla entera.</p>
+        <div class="chips" id="themes" role="group" aria-label="Filtrar por tema"></div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+      <svg id="map" viewBox="0 0 420 300" role="group" aria-label="Mapa esquemático de las ciudades de las historias"></svg>
+    </div>
+    <div id="grid"></div>
+  </div>
+</section>
+
+<style>
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:var(--paper);border-radius:8px;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.card div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.card small{color:var(--rust);font-weight:700;font-size:13px}
+.card h3{font-size:25px;color:var(--ink)}
+.card span{font-size:14px;color:var(--soft)}
+</style>
+
+<style>
+.dolor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:var(--paper)}
+.dolor figure{margin:0;position:relative;min-height:340px}.dolor figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.dolor div{padding:clamp(28px,6vw,80px) max(5vw,20px)}
+.dolor h2{font-size:clamp(36px,4.6vw,56px);color:var(--navy);margin-bottom:20px}
+:root[data-theme=dark] .dolor h2{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dolor h2{color:var(--ink)}}
+.dolor p{max-width:48ch;margin:0 0 14px}
+@media(max-width:760px){.dolor{grid-template-columns:1fr}.dolor figure{min-height:0;height:56vw;max-height:380px}}
+</style>
+<section class="dolor" aria-label="El dolor">
+  <figure><img src="p03.jpg" alt="Hombre caminando junto al mar al atardecer"></figure>
+  <div>
+    <h2>El dolor</h2>
+    <p>Hay momentos en los que la vida se detiene. Duelo, enfermedad, pérdida, soledad, miedo.</p>
+    <p>Acompañar también es sostener el dolor, escuchar sin prisa y caminar al lado cuando todo parece demasiado.</p>
+    <p>Desde la escucha y la presencia, surge la posibilidad de reconstruirse.</p>
+  </div>
+</section>
+
+<style>
+.gracias{background:var(--navy);color:#f3eee7}
+.gracias .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
+.gracias h2{font-size:clamp(38px,5vw,60px);margin-bottom:20px}
+.gracias p{max-width:52ch;margin:0 0 14px;font-size:17px}
+.gracias p b{color:#f0a37e}
+.gracias blockquote{margin:22px 0 0;font:italic 500 clamp(22px,2.6vw,30px)/1.25 "Cormorant Garamond",serif;color:#f0a37e}
+.gracias img{border-radius:6px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.li{display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:48px;padding:10px 22px;border-radius:99px;background:#f0a37e;color:#14314c;font-weight:700;text-decoration:none}
+.li:hover{background:#f3eee7}
+.li svg{width:20px;height:20px;fill:currentColor}
+footer a{color:#f3eee7}
+.mail{display:block;margin-top:14px;font-size:16px;color:#f3eee7}
+.mail a{color:#f0a37e;font-weight:700}
+footer{background:var(--navy);color:#c9cfd4;border-top:1px solid rgba(243,238,231,.15);padding:18px max(5vw,16px);font-size:13px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:760px){.gracias .wrap{grid-template-columns:1fr}.gracias img{max-width:300px}}
+</style>
+<section class="band gracias" id="gracias">
+  <div class="wrap">
+    <div>
+      <h2>Gracias por confiar en mí</h2>
+      <p>A todas las personas que han decidido dejarse asesorar y acompañar por mí en su trayectoria, <b>gracias de corazón</b>.</p>
+      <p>Es un honor formar parte de sus procesos, ser testigo de sus avances y caminar juntos hacia nuevas metas.</p>
+      <p>Sigan creyendo en ustedes. Yo seguiré aquí, acompañándolos con escucha, claridad y compromiso.</p>
+      <blockquote>Acompañar es creer en el potencial de cada persona.</blockquote>
+      <a class="li" href="https://www.linkedin.com/in/soraya-mohamedi-mohamed/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>Hablemos en LinkedIn</a>
+      <span class="mail">O escríbeme a <a href="mailto:soraya.mohamedi.work@gmail.com">soraya.mohamedi.work@gmail.com</a></span>
+    </div>
+    <img src="soraya.jpg" alt="Retrato de Soraya Mohamedi">
+  </div>
+</section>
+<footer>
+  <span>Soraya Mohamedi Mohamed · Psicóloga · Las Palmas de Gran Canaria · <a href="https://www.linkedin.com/in/soraya-mohamedi-mohamed/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:soraya.mohamedi.work@gmail.com">soraya.mohamedi.work@gmail.com</a></span>
+  <span>Las fotografías de las historias son ilustrativas.</span>
+</footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:10px;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,30,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+.dl img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.dl .body{padding:clamp(22px,4vw,44px);overflow:auto;max-height:calc(100vh - 24px)}
+.dl small{color:var(--rust);font-weight:700;font-size:13px}
+.dl h3{font-size:clamp(30px,3.6vw,42px);color:var(--ink);margin:8px 0 18px}
+.dl p{margin:0 0 12px}
+.dl blockquote{margin:20px 0;padding-top:16px;border-top:1px solid var(--rust);font:italic 500 25px/1.25 "Cormorant Garamond",serif;color:var(--rust)}
+.dl .who b{display:block;font-size:17px}.dl .who span{color:var(--soft);font-size:14px}
+.dl .mem{border-left:2px solid var(--line);padding-left:12px;font-style:italic;color:var(--soft);font-size:15px;margin-top:16px}
+.dl [dir=rtl]{font-family:"Noto Naskh Arabic",serif;font-size:19px;line-height:1.9}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:24px;line-height:1}
+.lang{display:flex;gap:8px;margin-bottom:14px}
+.lang button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:700px){.dl{grid-template-columns:1fr}.dl img{height:220px;min-height:0}}
+</style>
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" id="dClose" aria-label="Cerrar">×</button>
+  <div class="dl">
+    <img id="dImg" alt="">
+    <div class="body" id="dBody"></div>
+  </div>
+</dialog>
+
+<script>
+{
+const T={duelo:'Duelo y enfermedad',migra:'Migración y nuevos comienzos',auto:'Autoestima y relaciones',prop:'Propósito y crecimiento'};
+const H=[
+{id:'luisa',img:'p04',t:'duelo',title:'He despertado a una nueva forma de ver el mundo.',name:'Luisa',city:['La Coruña'],
+ text:['Empecé un proceso de acompañamiento con Soraya para que me ayudase a gestionar el duelo por la muerte de mi padre y mi hermana. Por aquel entonces no sabía que ese paso era también el inicio de encontrar un sentido más profundo en mi vida, conocerme más y aprender a gestionar emociones y situaciones difíciles.','Su calidez se nota incluso a través de la pantalla. Siento que he despertado a una nueva forma de ver el mundo.']},
+{id:'irene',img:'p05',t:'duelo',title:'Estaba pasando por una enfermedad muy difícil y no podía sobrellevarla sola.',name:'Irene',city:['Las Palmas de Gran Canaria'],
+ text:['No me fue fácil abrirme, pero agradecí haber podido conectarme con mis emociones y expresar mis verdaderos sentimientos.','Soraya tiene una enorme capacidad de escucha: antes de decirle nada, ya parecía entender cómo me sentía.'],
+ mem:'En memoria de Irene, con quien tuve el privilegio de compartir un profundo proceso de duelo personal.'},
+{id:'redouan',img:'p11',t:'migra',title:'La orientación adecuada en el momento correcto puede abrir nuevas oportunidades.',name:'Redouan',city:['Las Palmas de Gran Canaria','Tánger'],
+ text:['Cuando llegué a España tenía muchas ganas de empezar, pero no sabía bien por dónde comenzar.','Soraya me ayudó con mi currículum, la búsqueda de empleo y muchos trámites que eran nuevos para mí.','Gracias a su acompañamiento pude regularizar mi situación y encontrar trabajo. Hoy miro al futuro con más confianza.','Ahora sigo avanzando con un nuevo objetivo: homologar mis estudios y seguir construyendo mi vida aquí.'],
+ ar:['عندما جئتُ إلى إسبانيا، كان لديّ الكثير من الأحلام، لكنني لم أكن أعرف كيف أبدأ.','ساعدتني ثريا في إعداد السيرة الذاتية، والبحث عن العمل، وفهم الإجراءات التي كانت جديدة بالنسبة لي.','بفضل دعمها تمكنت من تسوية وضعيتي والحصول على عمل، وأصبحت أنظر إلى المستقبل بثقة أكبر.','اليوم أعمل وأسعى إلى معادلة شهاداتي الجامعية ومواصلة بناء حياتي هنا.'],
+ arq:'الدعم والتوجيه في الوقت المناسب يمكن أن يفتحا أبوابًا جديدة للحياة',
+ q:'La orientación adecuada en el momento correcto puede abrir nuevas oportunidades.'},
+{id:'amel',img:'p14',t:'migra',title:'Llegué sin conocer a nadie, con muchos miedos y sin saber por dónde empezar.',name:'Amel',city:['Las Palmas de Gran Canaria'],
+ text:['Soraya me orientó, me ayudó a organizar mi búsqueda de empleo y a entender mis derechos.','Gracias a su apoyo y motivación hoy tengo un trabajo y un nuevo proyecto de vida.']},
+{id:'juanp',img:'p10',t:'migra',title:'Aprender a empezar de nuevo.',name:'Juan P.',city:['Las Palmas de Gran Canaria'],
+ text:['Me costó mucho adaptarme a vivir fuera de mi país, con una cultura diferente y una nueva vida.','Gracias a Soraya aprendí estrategias para hacerlo.','Ahora me acepto tal y como soy.'],q:'Ahora me acepto tal y como soy.'},
+{id:'nadia',img:'p13',t:'migra',title:'El cambio comienza por una misma.',name:'Nadia',city:['Londres'],
+ text:['Es una de las inversiones más importantes que he hecho en mi vida.','He aprendido que el cambio comienza por una misma. Iniciar este proceso con Soraya ha supuesto un antes y un después, ya que adaptarme a vivir en Europa y a una sociedad como la inglesa, tan diferente a la siria y a la venezolana, no fue nada fácil para mí.','Ella me ayudó a comprender que no es el lugar, somos nosotros los que debemos abrir nuestra mirada.'],
+ q:'Ella me ayudó a comprender que no es el lugar, somos nosotros los que debemos abrir nuestra mirada.'},
+{id:'michelle',img:'p06',t:'auto',title:'Reconstruirme para elegir mi camino.',name:'Michelle',city:['Las Palmas de Gran Canaria'],
+ text:['Sentía que necesitaba mejorar mis relaciones interpersonales, ya fuera en pareja, familia o trabajo.','Comenzar este proceso con Soraya ha sido una de las decisiones más importantes y acertadas de mi vida.','Me ayuda a gestionar el estrés y la ansiedad, a conocerme mejor y a recobrar la confianza en mí misma.'],
+ q:'Me ayuda a conocerme mejor y a recobrar la confianza en mí misma.'},
+{id:'elisa',img:'p07',t:'auto',title:'Aprender a volver a mirarme.',name:'Elisa',city:['Las Palmas de Gran Canaria'],
+ text:['Cuando comencé este acompañamiento estaba viviendo una relación de pareja muy difícil. Me sentía sin valor y completamente perdida. Dar el paso no fue fácil; había llegado a un punto en el que necesitaba reconstruirme.','Poco a poco aprendí a quererme, a poner límites sanos y a cuidar la relación más importante: la que tengo conmigo misma.'],
+ q:'He aprendido a quererme y a poner límites sanos.'},
+{id:'araceli',img:'p17',t:'auto',title:'Un regalo para el corazón.',name:'Araceli',city:['Las Palmas de Gran Canaria'],
+ text:['Si tuviera que poner título a este encuentro sería «Un regalo para el corazón».','Siempre estará presente lo que aprendimos juntas: aprender a quererme para poder querer bien a los demás.']},
+{id:'estefania',img:'p18',t:'auto',title:'Ahora creo que hay un lugar para mí.',name:'Estefanía',city:['Las Palmas de Gran Canaria'],
+ text:['Gracias, Soraya, por acompañarme en este proceso; ya sabía que este camino prometía.','Estoy emocionada por los cambios externos e internos.','Ahora creo que hay un lugar para mí.']},
+{id:'ana',img:'p08',t:'prop',title:'Ahora soy un poco más sabia.',name:'Ana',city:['Las Palmas de Gran Canaria'],
+ text:['Sé que voy por el camino correcto. Gracias a Soraya por acompañarme en este proceso.']},
+{id:'raul',img:'p12',t:'prop',title:'Estoy aprendiendo a entender mis necesidades y mi forma de expresión.',name:'Raúl',city:['Berlín'],
+ text:['Estoy aprendiendo a entender mis necesidades y mi forma de expresión.']},
+{id:'juang',img:'p15',t:'prop',title:'Crecer.',name:'Juan G.',city:['Las Palmas de Gran Canaria'],
+ text:['Aprendí que crecer no significa tenerlo todo resuelto.','Significa atreverte a mirar hacia adelante, incluso cuando el camino no está claro.','Implica elegir cada día ser una mejor versión de mí, con paciencia, disciplina y amor propio.','Gracias a Soraya entendí que el crecimiento es un proceso, no una meta.','Hay días buenos y días difíciles, pero todos aportan algo.'],
+ q:'Hoy elijo seguir creciendo, desde la gratitud, la conciencia y el propósito.'},
+{id:'pedro',img:'p16',t:'prop',title:'Construyo una vida con propósito.',name:'Pedro Armando',city:['Las Palmas de Gran Canaria'],
+ text:['Hubo una etapa en la que me enfoqué solo en cumplir lo que otros esperaban y me dejé de lado.','Trabajar con Soraya me ayudó a entender qué me pasaba, a soltar cargas que ya no me pertenecían y a reconectar conmigo.','Aprendí a sanar heridas, a poner límites y a valorar mi tiempo, mi energía y mi paz.','Hoy elijo desde la conciencia y construyo una vida con propósito, alineada con lo que realmente quiero.'],
+ q:'No se trata de ser perfecto, sino de ser auténtico y seguir creciendo.'},
+{id:'carlos',img:'p19',t:'prop',title:'El camino más importante que he elegido.',name:'Carlos',city:['Las Palmas de Gran Canaria'],
+ text:['Durante mucho tiempo viví en piloto automático, dando más importancia a lo que los demás esperaban de mí que a lo que yo realmente necesitaba.','Gracias a Soraya entendí que parar también es avanzar, y que cuidar de mí no es egoísmo, es necesidad.','Estoy aprendiendo a poner límites, a gestionar mis emociones y a construir una vida coherente con mis valores.'],
+ q:'No es un camino fácil, pero sí el más importante que he elegido.'},
+{id:'lugar',img:'p09',t:'prop',title:'Encontrar un lugar.',name:'Testimonio sin firma',city:[],
+ text:['No siempre se trata de un sitio en el mapa, sino de un espacio interno donde puedas respirar, sentirte en paz y ser tú.','A veces lo encontramos en la naturaleza, en la rutina que nos ordena o en las personas que nos hacen bien.','Con Soraya aprendí a reconectar conmigo y a identificar qué lugares, físicos o emocionales, me llenan de calma y energía.'],
+ q:'Hoy sé que puedo crear mi lugar en cualquier lugar.'}
+];
+const C=[
+ {c:'Londres',x:212,y:70},{c:'Berlín',x:300,y:40},{c:'La Coruña',x:150,y:132},
+ {c:'Tánger',x:188,y:208},{c:'Las Palmas de Gran Canaria',short:'Las Palmas',x:72,y:262}];
+let fT='',fC='';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=i=>document.getElementById(i);
+$('nHist').textContent=H.length;
+
+$('themes').innerHTML=[['','Todas'],...Object.entries(T)].map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===''}">${v}</button>`).join('');
+$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fT=b.dataset.t;fC='';render()});
+
+const map=$('map');
+function drawMap(){
+  const lp=C[4];
+  const count=c=>H.filter(h=>h.city.includes(c)).length;
+  map.innerHTML=C.slice(0,4).map(p=>`<path class="route" d="M${lp.x},${lp.y} Q${(lp.x+p.x)/2-30},${Math.min(lp.y,p.y)-40} ${p.x},${p.y}"/>`).join('')+
+  C.map(p=>{const n=count(p.c),r=10+Math.sqrt(n)*4,on=!fC||fC===p.c;
+    const tx=p.x+r+6, anchor='start';
+    return `<circle class="dot${on?'':' off'}" cx="${p.x}" cy="${p.y}" r="${r}" data-c="${esc(p.c)}" tabindex="0" role="button" aria-label="${esc(p.c)}: ${n} ${n===1?'historia':'historias'}" aria-pressed="${fC===p.c}"></circle><text class="n" x="${p.x}" y="${p.y+4}" text-anchor="middle">${n}</text><text x="${tx}" y="${p.y+5}" text-anchor="${anchor}">${esc(p.short||p.c)}</text>`}).join('');
+}
+function pickCity(c){fC=fC===c?'':c;fT='';render()}
+map.addEventListener('click',e=>{const d=e.target.closest('.dot');if(d)pickCity(d.dataset.c)});
+map.addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickCity(d.dataset.c)}});
+
+function list(){return H.filter(h=>(!fT||h.t===fT)&&(!fC||h.city.includes(fC)))}
+function render(){
+  document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===fT&&!fC)));
+  drawMap();
+  const L=list();
+  $('grid').innerHTML=L.map(h=>`<button class="card" data-id="${h.id}"><img src="${h.img}.jpg" alt="" loading="lazy"><div><small>${esc(T[h.t])}</small><h3>${esc(h.title)}</h3><span>${esc(h.name)}${h.city.length?' · '+esc(h.city.join(' · ')):''}</span></div></button>`).join('');
+  $('status').textContent=fC?`${L.length} ${L.length===1?'historia':'historias'} en ${fC}. Vuelve a pulsar la ciudad para ver todas.`:(fT?`${L.length} historias: ${T[fT]}.`:'');
+}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openH(c.dataset.id)});
+
+const dlg=$('dlg');
+function body(h,ar){
+  const paras=(ar?h.ar:h.text).map(p=>`<p${ar?' dir="rtl" lang="ar"':''}>${esc(p)}</p>`).join('');
+  const q=ar?h.arq:h.q;
+  return `${h.ar?`<div class="lang" role="group" aria-label="Idioma del testimonio"><button data-l="es" aria-pressed="${!ar}">Español</button><button data-l="ar" aria-pressed="${!!ar}">العربية (original)</button></div>`:''}
+  <small>${esc(T[h.t])}</small><h3 id="dTitle">${esc(h.title)}</h3>${paras}
+  ${q&&q!==h.title?`<blockquote${ar?' dir="rtl" lang="ar"':''}>«${esc(q)}»</blockquote>`:''}
+  <div class="who"><b>${esc(h.name)}</b><span>${esc(h.city.join(' · '))}</span></div>
+  ${h.mem?`<p class="mem">${esc(h.mem)}</p>`:''}`;
+}
+let cur=null;
+function openH(id){cur=H.find(h=>h.id===id);$('dImg').src=`${cur.img}.jpg`;$('dBody').innerHTML=body(cur,false);dlg.showModal();$('dClose').focus()}
+$('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)$('dBody').innerHTML=body(cur,b.dataset.l==='ar')});
+$('dClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+addEventListener('claude:export',e=>e.detail.setRows('#grid',H.map(h=>({Tema:T[h.t],Título:h.title,Nombre:h.name,Ciudad:h.city.join(', '),Testimonio:h.text.join(' ')}))));
+render();
+}
+</script>
+</body>
+</html>
