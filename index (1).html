@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historias que hablan</title>
 <meta name="claude:search" content="Portafolio de testimonios de una psicóloga especializada en acompañamiento psicosocial, orientación sociolaboral y mediación intercultural. Se recorren historias reales de personas acompañadas, filtrándolas por tema o por ciudad en un mapa esquemático, y se abre cada una para leerla entera. Diseño editorial cálido en azul marino, crema y terracota, con fotografías a sangre.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Historias que hablan · Soraya Mohamedi Mohamed">
+<meta property="og:description" content="Personas a las que he acompañado cuentan con sus palabras qué cambió: llegar a otro país, buscar trabajo, empezar de nuevo.">
+<meta property="og:url" content="https://sorayamohamediwork-portafolio.github.io/historias-que-hablan/">
+<meta property="og:image" content="https://sorayamohamediwork-portafolio.github.io/historias-que-hablan/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -119,7 +127,7 @@ nav a:hover{opacity:1;text-decoration:underline}
       <div>
         <p class="eyebrow">02 · Testimonios</p>
         <h2>Historias</h2>
-        <p>Duelo, enfermedad, migración, nuevos comienzos, autoestima. Elige un tema o una ciudad del mapa, y abre cualquier historia para leerla entera.</p>
+        <p>Duelo, enfermedad, migración, nuevos comienzos, autoestima. Elige un tema o una ciudad del mapa y pulsa en cualquier historia para leerla entera.</p>
         <div class="chips" id="themes" role="group" aria-label="Filtrar por tema"></div>
         <p class="status" id="status" aria-live="polite"></p>
       </div>
@@ -301,7 +309,7 @@ function render(){
   document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===fT&&!fC)));
   drawMap();
   const L=list();
-  $('grid').innerHTML=L.map(h=>`<button class="card" data-id="${h.id}"><img src="${SRC(h.img)}" onerror="this.onerror=null;this.src='${h.img}.jpg'" alt="" loading="lazy"><div><small>${esc(T[h.t])}</small><h3>${esc(h.title)}</h3><span>${esc(h.name)}${h.city.length?' · '+esc(h.city.join(' · ')):''}</span></div></button>`).join('');
+  $('grid').innerHTML=L.map(h=>`<button class="card" data-id="${h.id}"><img src="${SRC(h.img)}" onerror="this.onerror=null;this.src='${h.img}.jpg'" alt="" loading="lazy"><div><small>${esc(T[h.t])}</small><h3>${esc(h.title)}</h3><span>${esc(h.name)}${h.city.length?' · '+esc(h.city.join(' · ')):''}</span><em class="read">Leer la historia →</em></div></button>`).join('');
   $('status').textContent=fC?`${L.length} ${L.length===1?'historia':'historias'} en ${fC}. Vuelve a pulsar la ciudad para ver todas.`:(fT?`${L.length} historias: ${T[fT]}.`:'');
 }
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openH(c.dataset.id)});
@@ -403,6 +411,9 @@ dialog::backdrop{background:rgba(20,26,32,.55)}
 .lang button{border-radius:3px}
 @media(max-width:560px){#grid{grid-template-columns:1fr 1fr;gap:22px 14px}.card h3{font-size:16.5px}.card small{font-size:10px;letter-spacing:.06em}.card span{font-size:12.5px}.card div{padding:12px 0 16px}}
 .lang button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.card .read{font-style:normal;font-weight:600;font-size:14px;color:var(--accent);margin-top:2px}
+.card:hover .read{text-decoration:underline}
+@media(max-width:560px){.card .read{font-size:12.5px}}
 </style>
 </body>
 </html>
